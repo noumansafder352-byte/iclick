@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   IClick design tokens
+   Green leads, gold accents, white and off-white give room to breathe.
+   gold-ink is a darkened gold used for small text on light backgrounds
+   (5:1 on white); brand gold is kept for rules, marks and large numerals.
+------------------------------------------------------------------- */
+@theme {
+  --color-green-950: #042a20;
+  --color-green-900: #063d2e;
+  --color-green-800: #07513c;
+  --color-green-700: #0b6249;
+  --color-green-100: #dfe9e3;
+  --color-gold: #b18b43;
+  --color-gold-light: #d0b16a;
+  --color-gold-ink: #86672b;
+  --color-paper: #f8f9f6;
+  --color-mist: #f0f3ef;
+  --color-ink: #202923;
+  --color-muted: #5f6a62;
+  --color-line: #dde3dc;
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-baskerville), Georgia, "Times New Roman", serif;
+
+  --container-site: 82rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Sections land below the fixed header when reached by anchor links. */
+  section[id],
+  [data-anchor] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background: var(--color-gold-light);
+    color: var(--color-green-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Display type: Manrope, tight and controlled. */
+  .type-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .type-heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    line-height: 1.08;
+  }
+
+  /* Small plus mark used as a list bullet: a quiet nod to the cross. */
+  .plus-mark {
+    position: relative;
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    flex: none;
+  }
+
+  .plus-mark::before,
+  .plus-mark::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+  }
+
+  .plus-mark::before {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+  }
+
+  .plus-mark::after {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    transform: translateY(-50%);
+  }
+}
