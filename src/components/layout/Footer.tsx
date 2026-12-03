@@ -1,9 +1,10 @@
 import { ArrowUp, Phone, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { Wave } from "@/components/ui/Wave";
-import { BUSINESS, SOCIAL_LINKS, type ExternalLink } from "@/lib/constants";
-import { NAV_ITEMS } from "@/lib/navigation";
+import { BUSINESS, SOCIAL_LINKS, type ExternalLink, type SocialNetwork } from "@/lib/constants";
+import { FOOTER_NAV_ITEMS } from "@/lib/navigation";
 
 const FOOTER_SERVICES = [
   "Prescription Delivery",
@@ -27,20 +28,27 @@ function FooterHeading({ children }: { children: string }) {
   );
 }
 
-/** Renders a verified external link; nothing when no destination has been confirmed. */
-function OutboundLink({ link, className }: { link: ExternalLink; className?: string }) {
-  if (!link.href) return null;
+const socialClass =
+  "grid h-10 w-10 xl:h-11 xl:w-11 place-items-center rounded-full border border-green-800/20 bg-white text-green-800 transition-[background-color,color,border-color,box-shadow,transform] duration-300";
+
+/**
+ * A social icon with a hover state but no link yet, at the owner's request.
+ * To link one, render an <a> with link.href (target="_blank", rel="noopener noreferrer").
+ */
+function SocialButton({ link }: { link: ExternalLink & { network: SocialNetwork } }) {
   return (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className={className}>
-      {link.label}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
+    <button
+      type="button"
+      aria-label={link.label}
+      className={`${socialClass} cursor-pointer hover:-translate-y-0.5 hover:border-green-800 hover:bg-green-800 hover:text-white hover:shadow-[0_10px_20px_-10px_rgba(4,42,32,0.6)]`}
+    >
+      <SocialIcon network={link.network} />
+    </button>
   );
 }
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const socials = SOCIAL_LINKS.filter((link) => link.href);
 
   return (
     <footer className="relative isolate text-ink" style={{ backgroundColor: IVORY }} aria-labelledby="footer-title">
@@ -88,10 +96,10 @@ export function Footer() {
 
         {/* Link columns */}
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-14 lg:grid-cols-12 lg:gap-x-10 lg:py-16">
-          <nav aria-label="Footer" className="lg:col-span-3">
+          <nav aria-label="Footer" className="lg:col-span-2">
             <FooterHeading>Navigate</FooterHeading>
             <ul className="mt-5 space-y-3 text-[0.9375rem]">
-              {NAV_ITEMS.map((item) => (
+              {FOOTER_NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a href={`#${item.id}`} className={linkClass}>
                     {item.label}
@@ -109,22 +117,6 @@ export function Footer() {
                   <a href="#services" className={linkClass}>
                     {service}
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
-            <FooterHeading>Connect</FooterHeading>
-            <ul className="mt-5 space-y-3 text-[0.9375rem]">
-              <li>
-                <a href={BUSINESS.websiteHref} className={linkClass}>
-                  {BUSINESS.websiteDisplay}
-                </a>
-              </li>
-              {socials.map((link) => (
-                <li key={link.label}>
-                  <OutboundLink link={link} className={linkClass} />
                 </li>
               ))}
             </ul>
@@ -157,6 +149,18 @@ export function Footer() {
               </div>
             </div>
           </div>
+
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3">
+            <FooterHeading>Connect</FooterHeading>
+            <p className="mt-5 text-[0.9375rem] text-muted">Follow us</p>
+            <ul className="mt-4 flex flex-wrap gap-2 xl:gap-3">
+              {SOCIAL_LINKS.map((link) => (
+                <li key={link.network}>
+                  <SocialButton link={link} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Container>
 
@@ -167,7 +171,7 @@ export function Footer() {
             &copy; {year} IClick Pharmacy &ndash; {BUSINESS.company}. All rights reserved.
           </p>
           <a
-            href="#home"
+            href="#top"
             className="group inline-flex items-center gap-3 self-start text-white/70 transition-colors hover:text-white sm:self-auto"
           >
             Back to top

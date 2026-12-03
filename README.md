@@ -37,9 +37,10 @@ Sections are server components. Only the header, mobile menu, enquiry form and t
 `src/lib/constants.ts` holds every business fact. It contains only details from the brief or the current iclickpharmacy.co.uk site.
 
 - **Reviews:** `VERIFIED_REVIEWS` is empty on purpose. The current site's Google reviews load through a widget and could not be verified. Until it has entries, the section shows the four `SAMPLE_REVIEWS`, each tagged "Sample review" on the page. Add real reviews word for word from their public source and they replace the samples automatically (up to four are shown). Never present invented reviews or ratings as real: fake reviews are banned under the Digital Markets, Competition and Consumers Act 2024.
-- **Facebook:** no URL is published on the current site, so it is `null` and not shown. Add the confirmed URL to `SOCIAL_LINKS`.
+- **Social icons:** the footer shows Facebook, Instagram, LinkedIn and TikTok. At the owner's request none of them are linked yet (they have a hover effect only). Only Instagram has a confirmed URL in `SOCIAL_LINKS`; to link the icons, add each confirmed URL there and render `SocialButton` in `Footer.tsx` as a link.
 - **Legal links:** `LEGAL_LINKS` holds the policy pages the current site links to (hosted on Kartra), but they are not shown in the footer at the owner's request. Before the enquiry form is connected, publish a privacy notice and link to it (UK GDPR requires one wherever personal data is collected).
 - No address, opening hours or email are shown, because none were supplied.
+- **Health advice (blog section):** the four guides shown on the homepage live in `src/lib/blog.ts` (title, short summary, category and image; there are no separate article pages). They are general information drafted for the site; have a pharmacist review them before launch.
 
 ## The enquiry form
 
@@ -85,6 +86,10 @@ The other photographs are from Pexels, used under the Pexels licence (free for c
 | File | Pexels photo |
 | --- | --- |
 | nhs-pharmacy-care.jpg | https://www.pexels.com/photo/8657366/ (cottonbro studio) |
+| blog/prescription-delivery.jpg | https://www.pexels.com/photo/13443825/ |
+| blog/pharmacy-first.jpg | https://www.pexels.com/photo/8657368/ (cottonbro studio) |
+| blog/managing-medication.jpg | https://www.pexels.com/photo/8088898/ |
+| blog/travel-health.jpg | https://www.pexels.com/photo/346793/ |
 | private-clinic.jpg | https://www.pexels.com/photo/4266944/ |
 | pharmacist-consultation.jpg | https://www.pexels.com/photo/5215016/ |
 

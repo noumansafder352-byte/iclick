@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { BlogSection } from "@/components/sections/BlogSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
@@ -18,6 +19,7 @@ export default function HomePage() {
         <ServicesSection />
         <HowItWorksSection />
         <PharmacyFirstSection />
+        <BlogSection />
         <ReviewsSection />
         <ContactSection />
       </main>

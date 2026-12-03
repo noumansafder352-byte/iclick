@@ -10,7 +10,7 @@ export function ReviewsSection() {
   const reviews = (isSample ? SAMPLE_REVIEWS : VERIFIED_REVIEWS).slice(0, 4);
 
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="relative bg-white pb-40 pt-24 sm:pb-44 sm:pt-28 lg:pb-52 lg:pt-32">
+    <section id="reviews" aria-labelledby="reviews-title" className="relative bg-[#f6f6f1] pb-40 pt-24 sm:pb-44 sm:pt-28 lg:pb-52 lg:pt-32">
       <Container>
         <Reveal className="mx-auto max-w-[52rem]">
           <SectionHeading
@@ -37,7 +37,7 @@ export function ReviewsSection() {
 
 function ReviewCard({ review, sample }: { review: Review; sample: boolean }) {
   return (
-    <figure className="relative flex w-full flex-col rounded-[22px] border border-line bg-paper p-7 sm:p-8">
+    <figure className="relative flex w-full flex-col rounded-[22px] border border-line bg-white p-7 shadow-[0_24px_50px_-40px_rgba(4,42,32,0.4)] sm:p-8">
       <Quote className="absolute right-7 top-7 h-8 w-8 text-gold/30" strokeWidth={1.25} aria-hidden="true" />
 
       {sample ? (

@@ -32,10 +32,18 @@ export interface ExternalLink {
   href: string | null;
 }
 
-/** The Facebook page is not linked from the current site, so it stays null until confirmed. */
-export const SOCIAL_LINKS: readonly ExternalLink[] = [
-  { label: "Instagram", href: "https://www.instagram.com/iclickpharmacy" },
-  { label: "Facebook", href: null },
+export type SocialNetwork = "facebook" | "instagram" | "linkedin" | "tiktok";
+
+/**
+ * Social profiles shown as icons in the footer. Only Instagram is confirmed
+ * (linked from the current site). The others stay null, shown as icons
+ * without a link, until the business confirms each profile URL.
+ */
+export const SOCIAL_LINKS: readonly (ExternalLink & { network: SocialNetwork })[] = [
+  { label: "Facebook", network: "facebook", href: null },
+  { label: "Instagram", network: "instagram", href: "https://www.instagram.com/iclickpharmacy" },
+  { label: "LinkedIn", network: "linkedin", href: null },
+  { label: "TikTok", network: "tiktok", href: null },
 ];
 
 /** Policy pages as currently linked from iclickpharmacy.co.uk (hosted on Kartra). */
